@@ -1,0 +1,839 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== KIRI: Logo + Menu ===== */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+}
+
+/* Menu di samping logo */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #00315A;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff5a00;
+}
+
+/* ===== KANAN: Help & Login ===== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== Dropdown Style ===== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background-color: transparent;
+  border: none;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.dropbtn:hover {
+  color: #ff5a00;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 180px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  right: 0;
+  top: 28px;
+  z-index: 100;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+  color: #ff5a00;
+}
+
+/* Tampilkan dropdown saat hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ==================== NAVBAR RESPONSIVE ==================== */
+
+/* Sembunyikan tombol hamburger di desktop */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Tampilan mobile */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px; /* tinggi navbar */
+    right: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* animasi garis berubah jadi X */
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
+
+/* Hero Section */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; 
+    align-items: center;
+    background-color: #00315a;
+    background-image: url("https://www.papercall.io/assets/background-rays-2a4b7f8a6c33d6b05d707e07e53111c5e3e76e7e7a6dc1eb36a83b097a2b7641.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    padding: 80px 100px;
+    overflow: hidden; 
+  }
+
+
+  .hero-text {
+    max-width: 550px;
+    z-index: 2;
+  }
+.hero-image {
+  flex: -1;
+  display: flex;
+  align-items: flex-end; /* posisi gambar turun ke bawah */
+  justify-content: flex-end; /* dorong ke kanan */
+  
+}
+  .hero-text h1 {
+    font-size: 44px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .hero-text p {
+    color: #d1dae6;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .start-btn {
+    background-color: #ff5a00;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .start-btn:hover {
+    background-color: #e04c00;
+    transform: translateY(-2px);
+  }
+
+  .hero-image img {
+    width: 650px;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: none;
+    object-fit: contain; /* biar proporsional */
+      object-position: bottom right; 
+  }
+
+
+/* Event Section */
+.event-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 12% 30px;
+  background: #f2f2f2;
+}
+
+.event-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.event-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: contain; /* Biar gambar gak gepeng atau terpotong */
+  display: block;
+}
+
+.event-card p {
+  font-weight: 600;
+  color: #003865;
+  font-size: 18px;
+  margin-top: 5px; /* sedikit spasi biar sejajar rapi */
+}
+
+.cfp-btn {
+  background-color: #ff5a00;
+  color: white;
+  border: none;
+  padding: 15px 38px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cfp-btn:hover {
+  background-color: #e44c0e;
+  transform: translateY(-2px);
+}
+
+
+
+.cfp-btn {
+  background-color: #ff5a0030;
+  border: 1px solid #ff5a00;
+  color: #ff5a00;
+  border-radius: 6px;
+  padding: 12px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cfp-btn:hover {
+  background-color: #ff5a00;
+  color: white;
+}
+
+/* CFP Section */
+.cfp-section {
+  text-align: center;
+  padding: 70px 10%;
+  background-color: #fff;
+}
+
+/* ===== CFP Management Section ===== */
+.cfp-section {
+    background-color: #fff;
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.cfp-title {
+    font-size: 38px;
+    font-weight: 800;
+    color:#003865;
+    margin-bottom: 50px;
+}
+
+.cfp-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.cfp-left {
+    flex: 1;
+    text-align: left;
+    max-width: 550px;
+}
+
+.cfp-subtitle {
+    color: #f45c2c;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.cfp-subtitle span {
+    color: #f45c2c;
+    font-weight: 700;
+}
+
+.cfp-features {
+    margin-top: 10px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.check-icon {
+    width: 22px;
+    height: 22px;
+    background-color: #003865;
+    /* Biru seperti di gambar */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.check-text {
+    color: #003865;
+    font-size: 16px;
+}
+
+.cfp-right img {
+    width: 520px;
+    max-width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .hero-image img {
+    width: 80%;
+    margin-top: 30px;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+
+
+/* Newsletter Section */
+.newsletter-section {
+  background: #f2f2f2;
+  padding: 90px 8%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Wrapper */
+.newsletter-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  padding: 30px 0;
+}
+
+/* Hapus garis bawah */
+.newsletter-section .newsletter-wrapper {
+  border-bottom: none;
+}
+
+/* Kolom */
+.newsletter-box {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Title & Deskripsi */
+.newsletter-box h2 {
+  color: #ff5a00;
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+.newsletter-box p {
+  color: #3b4752;
+  font-size: 13px;
+  margin-bottom: 50px;
+  max-width: 1000px;
+  line-height: 1.5;
+  text-align: center;
+  margin:  20px;
+
+}
+
+/* Divider vertikal FULL HEIGHT  */
+.vertical-divider {
+  width: 1px;
+  background: #dcdcdc;
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Input email */
+.newsletter-input {
+  display: flex;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  width: 100%;
+  max-width: 550px;
+  height: 55px;
+}
+
+.newsletter-input input {
+  flex: 1;
+  border: none;
+  padding: 0 20px;
+  outline: none;
+  font-size: 15px;
+}
+
+/* Tombol panah */
+.newsletter-input button {
+  background: #ff5a00;
+  border: none;
+  width: 65px;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+  border-radius: 35px;
+}
+
+/* Tombol Submit */
+.submit-request-btn {
+  background: #ff5a00;
+  border: none;
+  color: white;
+  padding: 14px 45px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.submit-request-btn:hover {
+  background: #e04900;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .newsletter-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+
+  .newsletter-input {
+    width: 100%;
+  }
+}
+
+/* CTA Blue Section */
+.cta-start-section {
+  background: #0295d9;
+  text-align: center;
+  padding: 50px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlights {
+  display: flex;
+  justify-content: space-around;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 1; /* tambahkan ini */
+}
+
+.spotlight {
+  width: 300px;
+  margin-right: 300px; /* supaya ada jarak dari elemen lain */
+}
+.spotlight2 {
+  width: 290px;
+  margin-right:160px; /* supaya ada jarak dari elemen lain */
+}
+.cta-content {
+  position: relative;
+  z-index: 10;
+}
+
+.cta-content h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 70px;
+  margin-top: 60px;
+  
+}
+
+.cta-content p {
+  font-size: 18px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.start-free-btn {
+  background: #071c35;
+  color: white;
+  padding: 15px 35px;
+  border-radius: 30px;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+  z-index: 11;
+}
+
+.start-free-btn:hover {
+  background: #0a305c;
+  
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .newsletter-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .newsletter-input {
+    width: 100%;
+  }
+
+  .spotlights img {
+    display: none;
+  }
+
+  .cta-content h1 {
+    font-size: 30px;
+  }
+}
+.footer {
+  background-color: #003355; /* biru tua gelap — sesuai gambar */
+  padding: 18px 100px;
+}
+
+.footer-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-left p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* Ikon Twitter */
+.twitter-icon img {
+  width: 26px;
+  height: 26px;
+  background-color: #00aced; /* warna logo biru muda Twitter */
+  border-radius: 50%;
+  padding: 4px;
+  transition: background 0.3s;
+}
+
+.twitter-icon img:hover {
+  background-color: #0099d4;
+}
+
+/* Bagian kanan (link FAQ - Terms) */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 20px;
+}
+
+.footer-right a {
+  color: #019fd3; /* biru muda terang seperti di foto */
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.footer-right a:hover {
+  color: #66d6ff; /* efek hover lebih terang */
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 40px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .footer-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+/* ========== RESPONSIVE FIX UNTUK MOBILE & TABLET ========== */
+
+/* 📱 EVENT SECTION */
+@media (max-width: 900px) {
+  .event-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+    padding: 40px 8%;
+  }
+
+  .event-card {
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .event-card img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .event-card p {
+    font-size: 16px;
+  }
+
+  .cfp-btn {
+    padding: 12px 28px;
+    font-size: 15px;
+  }
+}
+
+/* 💡 CFP SECTION */
+@media (max-width: 900px) {
+  .cfp-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cfp-left {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .cfp-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .cfp-subtitle {
+    font-size: 17px;
+  }
+
+  .check-item {
+    justify-content: center;
+  }
+
+  .cfp-right img {
+    width: 90%;
+    margin-top: 25px;
+  }
+}
+
+/* 📩 NEWSLETTER SECTION (sudah lumayan, hanya perbaiki spacing) */
+@media (max-width: 768px) {
+  .newsletter-section {
+    padding: 60px 6%;
+  }
+
+  .newsletter-box h2 {
+    font-size: 18px;
+  }
+
+  .newsletter-box p {
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+
+  .newsletter-input {
+    height: 48px;
+  }
+
+  .newsletter-input input {
+    font-size: 14px;
+  }
+}
+
+/* 🚀 CTA START SECTION */
+@media (max-width: 900px) {
+  .cta-start-section {
+    padding: 60px 30px;
+  }
+
+  .cta-content h1 {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .start-free-btn {
+    font-size: 15px;
+    padding: 12px 28px;
+  }
+
+  .spotlights {
+    display: none; /* sembunyikan gambar efek di belakang */
+  }
+}
+
+/* 👣 FOOTER */
+@media (max-width: 768px) {
+  .footer {
+    padding: 25px 40px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .footer-right a {
+    font-size: 14px;
+  }
+}
